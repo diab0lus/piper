@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a new feature or improvement for Piper Midihub Workbench.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+      description: Describe the task in your own words. If you have a workaround, what extra steps does it take?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      description: |
+        A short example is enough. For a routing idea, what MIDI message would go in and what should come out?
+        For a preset editing idea, what change would you like to make? If you have a design in mind, you can describe it or attach a sketch.
+    validations:
+      required: false
