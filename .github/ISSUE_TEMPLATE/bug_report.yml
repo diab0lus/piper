@@ -1,0 +1,65 @@
+name: Bug report
+description: Report something in Piper that behaved unexpectedly.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: What were you trying to do, and what happened instead? Include the exact error message if you saw one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What led up to it?
+      description: A few steps are enough. If it only happened once, tell us the last thing you remember doing.
+      placeholder: |
+        1. I started with …
+        2. I selected …
+        3. When I …
+
+  - type: input
+    id: piper-version
+    attributes:
+      label: Piper version
+      description: Copy the version below **Midihub Workbench**. If you can't see it, enter `Unknown`.
+      placeholder: "v1.3.0, dev · cb24498, or Unknown"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser name
+      placeholder: "Firefox, Chrome, Edge, Safari, Brave, or another browser"
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version
+      description: If you know it, include the version from your browser’s About page.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: launch
+    attributes:
+      label: How did you open Piper?
+      options:
+        - On the Piper website
+        - From a saved piper.html file
+        - From another website or local server
+        - Unsure
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else that would help reproduce this?
+      description: |
+        For MIDI issues, tell us the source, destination, and message involved. You can paste a few lines from **MIDI activity**.
+        For a display issue, a screenshot, operating system, and browser zoom level can help.
+        If it happens with a particular preset, you can attach Piper JSON or zip a small `.mhp` or `.mhd` example.
