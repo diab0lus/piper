@@ -1,0 +1,7 @@
+{
+  "schema": "midihub-authoring",
+  "format": "mhp",
+  "presets": [
+    { "pipelines": [] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "midihub-authoring",
+  "format": "mhd",
+  "presets": [
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] },
+    { "pipelines": [] }
+  ]
+}

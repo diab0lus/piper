@@ -24,8 +24,7 @@ body:
     id: piper-version
     attributes:
       label: Piper version
-      description: Copy the version below **Midihub Workbench**. If you can't see it, enter `Unknown`.
-      placeholder: "v1.3.0, dev · cb24498, or Unknown"
+      description: Copy the version shown under the **Piper** logo. If you can't see it, enter `Unknown`.
     validations:
       required: true
 
