@@ -2,7 +2,7 @@
 
 [Open Piper](https://diab0lus.github.io/piper/) · [Piper user guide](user-guide.md) · [README](../README.md)
 
-Applies to [Piper v1.4.0](https://github.com/diab0lus/piper/blob/v1.4.0/piper.html).
+Applies to [Piper v1.4.1](https://github.com/diab0lus/piper/blob/v1.4.1/piper.html).
 
 Piper JSON is an editable interchange format for Midihub presets and complete device setups. It expresses pipelines, pipe parameters and MIDI mappings as named objects. Piper converts those objects to `.mhp` or `.mhd` files, rebuilding binary positions, references, lengths and checksums.
 

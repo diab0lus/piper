@@ -2,7 +2,7 @@
 
 [Open Piper](https://diab0lus.github.io/piper/) · [Piper JSON developer reference](json-developer-reference.md) · [README](../README.md)
 
-Applies to [Piper v1.4.0](https://github.com/diab0lus/piper/blob/v1.4.0/piper.html).
+Applies to [Piper v1.4.1](https://github.com/diab0lus/piper/blob/v1.4.1/piper.html).
 
 You can edit presets, convert files and play MIDI in your browser without connecting a Midihub. Open [Piper online](https://diab0lus.github.io/piper/) or [download `piper.html`](https://github.com/diab0lus/piper/releases/latest/download/piper.html) and open it in your browser for offline use.
 
