@@ -14,7 +14,7 @@ Choose **Take the tour** to explore this keyboard split. Notes below middle C go
 
 - **Edit presets.** Drag pipes onto the map, set up MIDI mappings and copy presets between the eight slots. Undo and redo edits as you go.
 - **Play and troubleshoot MIDI.** Send notes, controller messages and clock from **MIDI Studio**. Follow events through the map and inspect what enters and leaves a pipe.
-- **Work with hardware.** Play a real synth, monitor a connected Midihub, back up the whole device or send a single preset to a slot you choose.
+- **Work with hardware.** Switch presets on Midihub independently of the preset you’re editing. Monitor MIDI, back up the device or send a preset to a slot you choose.
 - **Exchange files.** Open and save Midihub presets (`.mhp`) and backups (`.mhd`). Import and export Midihub Editor 1.17 preset JSON or use Piper JSON for a complete setup.
 
 ## Build and test presets with ChatGPT or Claude
@@ -25,7 +25,7 @@ Choose **Connect to AI** to [pair ChatGPT or Claude](docs/user-guide.md#first-ti
 2. **Test.** “Simulate playing and releasing notes 59 and 60. Show me which output gets each note and its release.”
 3. **Troubleshoot.** “If a note reaches both outputs or misses its release, trace it to the pipe responsible. Show me the fix and repeat the test after I approve it.”
 
-Your agent can also set up **MIDI Studio** or monitor a connected Midihub. Enable **Apply AI edits automatically** to let it switch slots and edit several presets.
+Your agent can also set up **MIDI Studio** or monitor a connected Midihub. Enable **Apply AI edits automatically** to let it switch slots in Piper and edit several presets.
 
 [More prompts to try](docs/user-guide.md#more-ways-to-use-the-connection) · [All 17 MCP tools](docs/user-guide.md#mcp-tool-reference) · [Use JSON with any agent without pairing](docs/user-guide.md#use-a-json-file-with-any-agent)
 

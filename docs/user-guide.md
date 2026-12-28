@@ -2,7 +2,7 @@
 
 [Open Piper](https://diab0lus.github.io/piper/) · [Piper JSON developer reference](json-developer-reference.md) · [README](../README.md)
 
-Applies to [Piper v1.4.1](https://github.com/diab0lus/piper/blob/v1.4.1/piper.html).
+Applies to [Piper v1.5.0](https://github.com/diab0lus/piper/blob/v1.5.0/piper.html).
 
 You can edit presets, convert files and play MIDI in your browser without connecting a Midihub. Open [Piper online](https://diab0lus.github.io/piper/) or [download `piper.html`](https://github.com/diab0lus/piper/releases/latest/download/piper.html) and open it in your browser for offline use.
 
@@ -22,7 +22,7 @@ You can edit presets, convert files and play MIDI in your browser without connec
 | --- | --- |
 | Edit files or listen through Piper’s built-in synth | A modern browser. Start playback yourself to enable audio. |
 | Play from a controller or send MIDI to a synth | A browser with [Web MIDI support](https://caniuse.com/midi), permission to use it and an available MIDI port. |
-| Import, export or monitor a Midihub over USB | A browser with [Web Serial support](https://caniuse.com/web-serial), permission to use it and a Midihub connected by USB. |
+| Switch presets, import or export presets and setups, or monitor MIDI on Midihub | A browser with [Web Serial support](https://caniuse.com/web-serial), permission to use it and a Midihub connected by USB. |
 
 Desktop Chrome and Edge offer both hardware connections. In Firefox, open [Piper online](https://diab0lus.github.io/piper/) to use hardware MIDI. Firefox blocks MIDI access from a local file. Direct USB transfers require [desktop Firefox 151 or later](https://hacks.mozilla.org/2026/05/web-serial-support-in-firefox/).
 
@@ -45,6 +45,12 @@ Disconnect Midihub in Midihub Editor to free its USB port. Open **Midihub transf
 - **Import everything from Midihub** replaces the open setup in Piper with the eight saved presets, device settings and shared tunings. Save your current Piper work first.
 
 Imports read what’s saved on Midihub. Save any live edits you want to keep in Midihub Editor before importing. When you’re done, choose **Midihub connected** to release an open connection for another app.
+
+### Switch presets on the device
+
+Choose **Midihub transfers → Switch preset on Midihub**. A checkmark shows the active hardware slot. Select another slot to play it immediately. The preset you’re editing in Piper and all saved slots stay unchanged.
+
+If Midihub has unsaved edits, choose **Cancel** to keep them or **Discard edits and switch** to load the selected slot.
 
 ## Play and troubleshoot MIDI
 
