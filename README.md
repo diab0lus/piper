@@ -12,7 +12,7 @@ Choose **Take the tour** to explore this keyboard split. Notes below middle C go
 
 ## What you can do
 
-- **Edit presets.** Drag pipes onto the map, set up MIDI mappings and copy presets between the eight slots. Undo and redo edits as you go.
+- **Edit presets.** Add or move pipes by dragging or choosing a position. Set up MIDI mappings and copy presets between the eight slots. Undo and redo edits as you go.
 - **Play and troubleshoot MIDI.** Send notes, controller messages and clock from **MIDI Studio**. Follow events through the map and inspect what enters and leaves a pipe.
 - **Work with hardware.** Switch presets on Midihub independently of the preset you’re editing. Monitor MIDI, back up the device or send a preset to a slot you choose.
 - **Exchange files.** Open and save Midihub presets (`.mhp`) and backups (`.mhd`). Import and export Midihub Editor 1.17 preset JSON or use Piper JSON for a complete setup.

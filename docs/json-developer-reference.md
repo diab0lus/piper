@@ -2,17 +2,17 @@
 
 [Open Piper](https://diab0lus.github.io/piper/) · [Piper user guide](user-guide.md) · [README](../README.md)
 
-Applies to [Piper v1.5.0](https://github.com/diab0lus/piper/blob/v1.5.0/piper.html).
+Applies to [Piper v1.6.0](https://github.com/diab0lus/piper/blob/v1.6.0/piper.html).
 
 Piper JSON is an editable interchange format for Midihub presets and complete device setups. It expresses pipelines, pipe parameters and MIDI mappings as named objects. Piper converts those objects to `.mhp` or `.mhd` files, rebuilding binary positions, references, lengths and checksums.
 
-Use **File → Download JSON** for a Piper workspace. It includes all eight slots, shared settings and tunings, preservation data and instructions for an AI agent.
+Use **File → Piper JSON · all slots** for a Piper workspace. It includes all eight slots, shared settings and tunings, preservation data and instructions for an AI agent.
 
-To open a preset saved as JSON by Midihub Editor 1.17, use **File → Open file** or drop it onto Piper. Choose the destination slots just as you would for an `.mhp`. To send a preset back to the Editor as JSON, select the slot and choose **File → Download Editor preset JSON**. [Blokas preset schema](https://blokas.io/schemas/midihub-preset-v1.schema.json)
+To open a preset saved as JSON by Midihub Editor 1.17, use **File → Open file** or drop it onto Piper. Choose the destination slots just as you would for an `.mhp`. To send a preset back to the Editor as JSON, select the slot and choose **File → Editor JSON · current slot**. [Blokas preset schema](https://blokas.io/schemas/midihub-preset-v1.schema.json)
 
-Editor JSON uses display units for some settings, such as whole percentages. If the format cannot express a pipe or setting, Piper identifies it during export. **Download preset** saves the binary `.mhp` for the Editor. If incoming Editor JSON contains a nonempty `usbFilters` list, Piper stops the import and identifies that field.
+Editor JSON uses display units for some settings, such as whole percentages. If the format cannot express a pipe or setting, Piper identifies it during export. Use **Download current preset (.mhp)** for a binary file the Editor can open. If incoming Editor JSON contains a nonempty `usbFilters` list, Piper stops the import and identifies that field.
 
-Editor JSON groups controller mappings by pipe. When this changes the saved order of assignments for the same MIDI message, Piper asks before each Editor JSON download. **Download JSON** in that dialog keeps all assignments in pipe order. **Cancel** closes it without saving a file. Use **File → Download preset** for an `.mhp` that preserves the original mapping order.
+Editor JSON groups controller mappings by pipe. When this changes the saved order of assignments for the same MIDI message, Piper asks before each Editor JSON download. **Download JSON** in that dialog keeps all assignments in pipe order. **Cancel** closes it without saving a file. Use **File → Download current preset (.mhp)** to preserve the original mapping order.
 
 ## Starter templates
 
@@ -50,7 +50,7 @@ To [add your first pipeline](#add-your-first-pipeline), edit the `pipelines` arr
 
 Piper rejects unknown top-level fields, including `schemaVersion`, `version` and `$schema`. The optional documentation records the Piper release in `agentReference.implementation.releaseTag`. Only `formatRevisionCode` and the preserved header identify the saved layout.
 
-The browser workbench works with an eight-slot setup. **Download JSON** exports that complete setup as `format: "mhd"`, including when the workspace began with a single `.mhp`. **Download preset** exports the selected slot as `.mhp`; **Download everything** exports the whole setup as `.mhd`. MHP-format authoring JSON is accepted on import.
+The browser workbench works with an eight-slot setup. **Piper JSON · all slots** exports that complete setup as `format: "mhd"`, including when the workspace began with a single `.mhp`. For binary files, choose **Download current preset (.mhp)** or **Download setup (.mhd)**. MHP-format authoring JSON is accepted on import.
 
 To get a 1.16-compatible JSON copy of a 1.17 setup, choose **File → Download for 1.16… → Full setup (Piper JSON)**. Piper checks the contents and converts the records, mappings and authoring reference together. The open setup keeps its original format.
 
@@ -185,7 +185,7 @@ Revision 278 adds CC (35), CC RPN (36), CC NRPN (37) and the degree converters (
 - For type 38, `parameters.degreeModeCode` selects Note to Degree (1, 12 map entries) or Degree to Note (2, 15 entries). Supply the matching `degreeMap` and `degreeCount` when changing direction. The `degreeToNote` variant describes the reverse conversion.
 - Harmonizer, Randomizer and Arpeggiator accept `stepsPerOctave` from 1 to 16, initially 12.
 
-Find each supported parameter’s key, type, stored bounds, initial value and display conversion in the [agent reference](#agent-reference) included with **Download JSON**.
+Find each supported parameter’s key, type, stored bounds, initial value and display conversion in the [agent reference](#agent-reference) included with **Piper JSON · all slots**.
 
 ## Parameters and defaults
 
@@ -367,11 +367,11 @@ This enables an unchanged JSON round trip without needing the original binary be
 
 To copy editable content within a setup, copy the source preset’s description, port names, pipelines and mappings to each destination. Assign fresh IDs that also avoid the destination’s preserved IDs. Update every copied mapping’s `targetPipeId` to match. To clear a slot, replace its preset object with `{"pipelines":[]}`. Keep all eight array positions, shared defaults, device settings, tunings and preservation intact.
 
-For a copy that includes the source’s comments and unrecognized data, use **Presets → Copy preset** in Piper. To copy between files, choose **File → Download preset**, open the destination setup and use **File → Open file** to load the `.mhp` into the chosen slots. Check the destination’s default port names and shared tunings.
+For a copy that includes the source’s comments and unrecognized data, use **Preset tools → Copy preset** in Piper. To copy between files, choose **File → Download current preset (.mhp)**, open the destination setup and use **File → Open file** to load the `.mhp` into the chosen slots. Check the destination’s default port names and shared tunings.
 
 ## Agent reference
 
-**Download JSON** includes a self-contained `agentReference` covering both supported file revisions. **Download Editor preset JSON** omits it. Edit the top-level `presets`, `pipeDefaults`, `deviceSettings` and `tunings`. The examples are separate demonstrations.
+**Piper JSON · all slots** includes a self-contained `agentReference` covering both supported file revisions. **Editor JSON · current slot** omits it. Edit the top-level `presets`, `pipeDefaults`, `deviceSettings` and `tunings`. The examples are separate demonstrations.
 
 | Reference field | How to use it |
 | --- | --- |
@@ -419,7 +419,7 @@ Use the copy of Piper that created the JSON when possible. Compare the version u
 1. Open the trusted `piper.html` directly in a fresh browser profile with local file access and downloads enabled. This keeps test files separate from the user’s recovery copy and saved MIDI destinations.
 2. Use **Open file** to load a separate copy of the edited JSON. Resolve any import error and select the requested slot explicitly. The JSON doesn’t record the current selection.
 3. In **MIDI Studio**, choose the route’s input, add a software source and use an internal instrument. Send a known note and its release or the relevant controller values. In **MIDI activity**, compare the output port, channel, values and releases with the intended result. For timing tests, include **Clock** under **Log messages**.
-4. Stop playback. If a binary is requested, use **File → Download preset** or **Download everything**. Reopen the download and compare routes, effective settings and mapping targets. For a full setup, check the other slots, device settings and tunings too. Piper regenerates authoring IDs when opening a binary.
+4. Stop playback. If a binary is requested, use **File → Download current preset (.mhp)** or **Download setup (.mhd)**. Reopen the download and compare routes, effective settings and mapping targets. For a full setup, check the other slots, device settings and tunings too. Piper regenerates authoring IDs when opening a binary.
 
 ### Inspect the bundled code
 

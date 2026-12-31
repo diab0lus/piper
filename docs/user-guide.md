@@ -2,9 +2,13 @@
 
 [Open Piper](https://diab0lus.github.io/piper/) · [Piper JSON developer reference](json-developer-reference.md) · [README](../README.md)
 
-Applies to [Piper v1.5.0](https://github.com/diab0lus/piper/blob/v1.5.0/piper.html).
+Applies to [Piper v1.6.0](https://github.com/diab0lus/piper/blob/v1.6.0/piper.html).
 
 You can edit presets, convert files and play MIDI in your browser without connecting a Midihub. Open [Piper online](https://diab0lus.github.io/piper/) or [download `piper.html`](https://github.com/diab0lus/piper/releases/latest/download/piper.html) and open it in your browser for offline use.
+
+When an update is available, select the yellow version number under the logo. On [Piper’s website](https://diab0lus.github.io/piper/), this reloads the app and restores your setup. Playback stops. Everywhere else, the link opens the new `piper.html` download in a separate tab and leaves your work open.
+
+By default, Piper checks GitHub Pages once a day while online, including when you open a downloaded copy. The check sends no preset or MIDI data. To turn it off, clear **Help → Check for updates daily**.
 
 - [Choose a browser for your equipment](#choose-a-browser-for-your-equipment)
 - [Open a preset or setup](#open-a-preset-or-setup)
@@ -37,6 +41,18 @@ Every Piper setup has eight preset slots. Choose **New setup** to start with emp
 
 A new setup created from a preset uses the preset’s port names, default device settings and empty tuning slots. If your preset uses **Micro Scale**, open the full backup first or supply the required tunings under **Device settings → Tunings**. A single preset refers to tuning slots without carrying their definitions.
 
+### Work on a small screen
+
+Open **Menu** for files, connections, **Virtual routing** and **MIDI activity**. As space gets tighter, **Preset tools**, **Undo**, **Redo** and **View** move there too.
+
+Tap **Pipes** to add a pipe or tap a pipe on the map to edit it. On phones, the editor fills the map area. **Close** returns to the map. Playback, volume and **Panic** stay in the bottom bar.
+
+### Find and move a pipe
+
+Choose **Fit all** to see every route. Select a pipe and choose **Zoom to selection** to center it at 100%. The **100%** button returns to the start of the map. On smaller screens, look under **View** or **Menu → View**. With the map focused, use the arrow keys to pan, Page Up or Page Down for larger steps and Home to fit all routes.
+
+Select a pipe on the map and choose **Move pipe…** in **Pipes**. Leave **Destination pipeline** on the current row or choose another. Set **Position** and choose **Move pipe**. The pipe keeps its settings and mappings. **Undo** returns it to its previous position in one step.
+
 ### Import saved presets from Midihub
 
 Disconnect Midihub in Midihub Editor to free its USB port. Open **Midihub transfers** using the arrow beside **Connect to Midihub**. You can make a one-time transfer here or choose **Connect to Midihub** to keep the connection open for monitoring.
@@ -53,6 +69,8 @@ Choose **Midihub transfers → Switch preset on Midihub**. A checkmark shows the
 If Midihub has unsaved edits, choose **Cancel** to keep them or **Discard edits and switch** to load the selected slot.
 
 ## Play and troubleshoot MIDI
+
+In short windows, **MIDI Studio** can fill the map area. Choose **Close** or press **Esc** to return to the map without stopping playback. If the volume slider is hidden, use the speaker button to enter a level.
 
 Open **MIDI Studio** and choose the input that feeds your pipeline. Choose a **Source type**, then **Add source**. Use **Notes** for a chord or arpeggio, **MIDI message** for a single event or **Expression pedal** to try a controller mapping. For a physical controller, choose **MIDI input**, allow MIDI access and select the controller.
 
@@ -207,10 +225,10 @@ For information about data the selected service receives, see [ChatGPT data cont
 
 **Piper JSON alone is enough to create or edit presets.** No pairing is required. The export includes all eight slots, device settings, shared tunings and preserved data. Check the whole setup before sharing it.
 
-1. Open or create a setup and choose **File → Download JSON**. The file includes editing instructions for 1.16 and 1.17, plus any blocked routes, inactive mappings and obstacles to using 1.16.
+1. Open or create a setup and choose **File → Piper JSON · all slots**. The file includes editing instructions for 1.16 and 1.17, plus any blocked routes, inactive mappings and obstacles to using 1.16.
 2. Give your agent a copy of the JSON. You can also [include `piper.html` for testing](#test-edits-with-an-optional-copy-of-piper). Specify the slots to edit, the MIDI input and the result you want. Ask for a separate, complete JSON file and a list of what it tested.
 3. Save any pending work in Piper, then choose **File → Open file** to open the returned JSON. It replaces the whole setup. Inspect the changes and try the preset in **MIDI Studio**.
-4. Choose **File → Download preset** for the selected slot or **Download everything** for the full setup.
+4. Choose **File → Download current preset (.mhp)** for the selected slot or **Download setup (.mhd)** for the full setup.
 
 ### Test edits with an optional copy of Piper
 
@@ -222,18 +240,22 @@ If your agent can’t run Piper, ask for a test plan you can follow yourself. Th
 
 ## Save and share your work
 
-Open **File** and choose what to keep.
+Piper shows the filename and flags **Unsaved edits**. Open **File** to check what changed and choose what to keep.
 
 | Command | What you get |
 | --- | --- |
-| **Download everything** | A full `.mhd` backup with all eight presets, device settings and shared tunings. |
-| **Download preset** | The selected slot as an `.mhp` file with its port names. The receiving device supplies shared settings and tunings. |
-| **Download JSON** | The full setup as editable [Piper JSON](json-developer-reference.md), including instructions for an AI agent. |
-| **Download Editor preset JSON** | The selected preset for Midihub Editor 1.17. Use `.mhp` for **Micro Scale** or to keep the saved mapping order if Piper warns that it would change. |
+| **Download setup (.mhd)** | All eight presets, device settings and shared tunings. |
+| **Download current preset (.mhp)** | The selected preset and its port names. The receiving device supplies shared settings and tunings. |
+| **Piper JSON · all slots** | The full setup as editable [Piper JSON](json-developer-reference.md), including instructions for an AI agent. |
+| **Editor JSON · current slot** | The selected preset for Midihub Editor 1.17. Use `.mhp` for **Micro Scale** or to keep the saved mapping order if Piper warns that it would change. |
 
-Use **Save as…** to choose a name and folder for a full setup. If that command is unavailable, right-click a download and choose **Save Link As…**. Check that the file is on disk before closing Piper.
+When you request an `.mhd` or Piper JSON download, Piper clears **Unsaved edits** for the whole setup. An `.mhp` download clears it only for the selected slot. Editor JSON leaves it unchanged. Check that your download reached disk before closing Piper.
+
+**Save as…** lets you choose a name and folder for the full setup and confirms when the write succeeds. If that command is unavailable, right-click a download and choose **Save Link As…**.
 
 Piper keeps a recovery copy, Undo and Redo history, and preferences in browser storage when available. Moving the HTML file, switching browser profiles or clearing storage can make that copy unavailable. Keep a separate backup. MIDI Studio settings stay in the browser and playback stops on reload.
+
+If you see **Recovery unavailable**, choose **Download setup (.mhd)** before closing or reloading Piper. The last recovery copy may be missing recent edits. After a reload, check **File** for the time of the restored copy when available.
 
 Before sharing a setup, check the other seven slots, descriptions, port names, device settings and preserved data. Share a single preset if that’s all the recipient needs.
 
@@ -247,10 +269,10 @@ Piper leaves the device firmware unchanged. See [Blokas releases](https://commun
 
 ## Back up your Midihub
 
-1. Save your open Piper work with **File → Download everything** so you can reopen it after the backup.
+1. Save your open Piper work with **File → Download setup (.mhd)** so you can reopen it after the backup.
 2. Save any unsaved hardware edits you want to keep in Midihub Editor, then disconnect it from the device.
 3. Choose **Midihub transfers → Import everything from Midihub** and select your device if prompted.
-4. Choose **File → Download everything**. Give this `.mhd` a distinct backup name and keep it separate from your edited setup.
+4. Choose **File → Download setup (.mhd)**. Give this `.mhd` a distinct backup name and keep it separate from your edited setup.
 5. Reopen the setup you want to send with **File → Open file**.
 
 ## Export to Midihub
